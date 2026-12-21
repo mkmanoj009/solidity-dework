@@ -17,6 +17,22 @@
 				"type": "constructor"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "expectedFree",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "actualFee",
+						"type": "uint256"
+					}
+				],
+				"name": "Dework_IncorretJobCreationFee",
+				"type": "error"
+			},
+			{
 				"anonymous": false,
 				"inputs": [
 					{
@@ -387,18 +403,19 @@
 			"bytecodeHash": "ipfs"
 		},
 		"optimizer": {
-			"enabled": false,
+			"enabled": true,
 			"runs": 200
 		},
-		"remappings": []
+		"remappings": [],
+		"viaIR": true
 	},
 	"sources": {
 		"contracts/Dework.sol": {
-			"keccak256": "0x7f16585c3325e7f2b3924001e96bc1b440ac681dd7a4f46995eb61a19d253ea0",
+			"keccak256": "0xc7b7c860c5c02fea989bd8400b085eb575fb54c90fb0c4834c566f138c4624ac",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://6f265a45acb8b23680aab758ed328f9d875e9f9555eebb8b1d0044f3e078b14c",
-				"dweb:/ipfs/QmZXSGWGZEwJNMcohKcZkyiMx1UN2yqSMQgPXwhBJ4UWh5"
+				"bzz-raw://37d9e267180909fb188adc15a54e945ee612c3859af137d8c6006a8b632e4ba4",
+				"dweb:/ipfs/QmZVaEnJ8faC9tZzof5pwbvVCXs5fN8Xps76YJyP5RG4pD"
 			]
 		},
 		"contracts/types/DeworkTypes.sol": {

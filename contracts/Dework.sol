@@ -12,12 +12,15 @@ contract Dework{
     FreelancerProfile[] public freelancerProfiles;
     EmployerProfile[] public employerProfiles;
 
-    mapping(uint256 => address) public freelancerIdToAddress;
-    mapping(uint256 => address) public employerIdToAddress;
+    mapping(uint256=>address) public freelancerIdToAddress;
+    mapping(uint256=>address) public employerIdToAddress;
     //event cannot call into contract
     event FreelancerProfileRegistered(uint256 id , address caller);
     event EmployerProfileRegistered(uint256 id , address caller);
-//constructor 
+    //errors
+    error Dework_IncorretJobCreationFee(uint256 expectedFree , uint256 actualFee);
+
+    //constructor 
     constructor(address _initialOwner){
         initialOwner = _initialOwner;
     }
@@ -84,11 +87,13 @@ contract Dework{
      } 
 
 
-     function createJobListing(
-        uint256 employerId,
-        CreateJobListingInput calldata jobListingInput
-        )external payable  {//can accept eather 
-        
+    function createJobListing(uint256 employerId, CreateJobListingInput calldata jobListingInput )external payable  {//can accept eather 
+        if(msg.value >= jobListingInput.fixedPriceInWei){
+
+        }else{
+            revert Dework_IncorretJobCreationFee( jobListingInput.fixedPriceInWei  , msg.value);
+
+        }
     } 
     
     // function getFreelancerProfile() public pure returns(uint256){

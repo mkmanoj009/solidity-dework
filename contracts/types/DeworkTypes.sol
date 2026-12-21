@@ -17,3 +17,9 @@ struct EmployerProfile{
     bool isHiring;
     address wallet;    
 }
+struct CreateJobListingInput{
+      string  jobTitle; 
+    string  jobDescription;
+    uint256 deadline;
+    uint256 fixedPriceInWei;
+}

@@ -17,6 +17,103 @@
 				"type": "constructor"
 			},
 			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "caller",
+						"type": "address"
+					}
+				],
+				"name": "EmployerProfileRegistered",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "caller",
+						"type": "address"
+					}
+				],
+				"name": "FreelancerProfileRegistered",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "employerId",
+						"type": "uint256"
+					},
+					{
+						"components": [
+							{
+								"internalType": "string",
+								"name": "jobTitle",
+								"type": "string"
+							},
+							{
+								"internalType": "string",
+								"name": "jobDescription",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "deadline",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "fixedPriceInWei",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct CreateJobListingInput",
+						"name": "jobListingInput",
+						"type": "tuple"
+					}
+				],
+				"name": "createJobListing",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "employerIdToAddress",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
 				"inputs": [
 					{
 						"internalType": "uint256",
@@ -44,6 +141,25 @@
 					{
 						"internalType": "address",
 						"name": "wallet",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "freelancerIdToAddress",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
 						"type": "address"
 					}
 				],
@@ -278,19 +394,19 @@
 	},
 	"sources": {
 		"contracts/Dework.sol": {
-			"keccak256": "0xa216a7f8c9c5dc36a182a1c1e45eddd7990e4b86ce3e17dbd25ab7f72a377106",
+			"keccak256": "0x7f16585c3325e7f2b3924001e96bc1b440ac681dd7a4f46995eb61a19d253ea0",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://4ccef01b584b6429189fe2c7ca7757a52515ec50e06e49d6fe215bc6005c8435",
-				"dweb:/ipfs/QmbApu9gRGG2ACyfuJ5sLSGivgHedeAPbuNK9Vv1vjrYRo"
+				"bzz-raw://6f265a45acb8b23680aab758ed328f9d875e9f9555eebb8b1d0044f3e078b14c",
+				"dweb:/ipfs/QmZXSGWGZEwJNMcohKcZkyiMx1UN2yqSMQgPXwhBJ4UWh5"
 			]
 		},
 		"contracts/types/DeworkTypes.sol": {
-			"keccak256": "0x5e6b43dfc94e2413d604e0077b17045cdf1f188a525c534871afbc482b30ef0f",
+			"keccak256": "0xc14f333d73c55c00727b34958273222ba097fb117ac37a6c571b923fdb50a3ea",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://7f5943be30c81e7d500ed0b07a549a66063058219e5728be7581a6fa73ddc64b",
-				"dweb:/ipfs/QmakabfnaviMF5RDbKY1tV5wS2UYFv3hcDnbxx63zpiMA2"
+				"bzz-raw://79fb9b7d01864b533afcf38d66e88c33fa1e6630c588d43f4d3927c84d04e076",
+				"dweb:/ipfs/QmcQ7ovYavsDx8YkCEZXxDNDqP9EEvUQbgrkNUCQ2w1RuQ"
 			]
 		}
 	},

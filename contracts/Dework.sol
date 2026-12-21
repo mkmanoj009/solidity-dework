@@ -3,12 +3,20 @@
 pragma solidity >=0.8.2 <0.9.0;
 import {FreelancerProfile} from "./types/DeworkTypes.sol";
 import {EmployerProfile} from "./types/DeworkTypes.sol";
+import {CreateJobListingInput} from "./types/DeworkTypes.sol";
+
 contract Dework{
     //state variables : permanentlly store in blockchain , cost a lot of money
     uint256 connectFee ;//0
     address public initialOwner;//0x000000..0 ; soidity will provide you default get function for public variables
     FreelancerProfile[] public freelancerProfiles;
     EmployerProfile[] public employerProfiles;
+
+    mapping(uint256 => address) public freelancerIdToAddress;
+    mapping(uint256 => address) public employerIdToAddress;
+    //event cannot call into contract
+    event FreelancerProfileRegistered(uint256 id , address caller);
+    event EmployerProfileRegistered(uint256 id , address caller);
 //constructor 
     constructor(address _initialOwner){
         initialOwner = _initialOwner;
@@ -37,7 +45,9 @@ contract Dework{
         });
 
         freelancerProfiles.push(freelancerProfile);
-        
+        freelancerIdToAddress[freelancerId]=msg.sender;
+        emit FreelancerProfileRegistered(freelancerId, msg.sender);
+               
     }
 
     function getNumberOfRegisteredFreelancers() public view returns(uint256){
@@ -61,7 +71,8 @@ contract Dework{
         });
 
         employerProfiles.push(employerProfile);
-        
+         employerIdToAddress[employerId]=msg.sender;
+         emit EmployerProfileRegistered(employerId, msg.sender);
     }
 
     function getNumberOfRegisteredEmployer() public view returns(uint256){
@@ -73,9 +84,12 @@ contract Dework{
      } 
 
 
-    // function updateHourlyRate(uint16 _hourlyRate) public  {
-    //     hourlyRate = _hourlyRate;
-    // } 
+     function createJobListing(
+        uint256 employerId,
+        CreateJobListingInput calldata jobListingInput
+        )external payable  {//can accept eather 
+        
+    } 
     
     // function getFreelancerProfile() public pure returns(uint256){
     
